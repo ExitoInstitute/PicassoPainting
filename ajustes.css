@@ -40,7 +40,7 @@
 @media(max-width:900px){.nav-drop>a{display:block;font-size:14px;padding:9px}.nav-sub{display:block;position:static;padding:0 0 0 18px}.nav-sub a{border:0;background:none;padding:8px 9px;font-size:14px}}
 
 /* Servicios: grupos Painting y Scaffolding */
-.svc-group{padding:70px 0 10px;border-top:1px solid var(--line)}
+.svc-group{padding:70px 0 10px}
 .svc-group h2{margin:0 0 10px}
 .svc-sub{margin:40px 0 0;font-size:22px;color:var(--blue)}
 
@@ -106,3 +106,20 @@
 /* Punto 7: en Referencias, el texto del directorio va debajo del título, no a la derecha */
 .references-head{display:block}
 .references-head p{margin-top:16px;max-width:760px;font-size:15px}
+
+/* Reunión con Fer: el texto que iba a la derecha del título va debajo, en toda la web */
+.section-head{display:block}
+.section-head p{max-width:760px;margin-top:16px}
+/* Reunión con Fer: botón "Free Estimate" del menú más grande y en mayúsculas */
+.nav .btn.primary{font-size:14px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;padding:12px 22px}
+.nav-drop>a{white-space:nowrap}
+/* Reunión con Fer: en "Why Picasso Painting" el título va al lado del número y del mismo tamaño */
+.reason{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:baseline}
+.reason .number{margin:0}
+.reason b{font:400 28px/1.2 var(--premium-serif);color:#f7f7f2}
+.reason p{grid-column:1/-1;font-size:15px}
+/* Reunión con Fer: Servicios con una foto de obra detrás del encabezado */
+body[data-page=servicios] .page-hero{background:linear-gradient(90deg,#f8f7f2 38%,rgba(248,247,242,.75) 62%,rgba(248,247,242,.1)),url(img/trabajos/t06.jpg) right 35%/60% auto no-repeat;border-radius:8px;padding-left:48px;padding-right:48px}
+@media(max-width:900px){body[data-page=servicios] .page-hero{background:linear-gradient(rgba(248,247,242,.88),rgba(248,247,242,.88)),url(img/trabajos/t06.jpg) center/cover;padding-left:22px;padding-right:22px}}
+/* Reunión con Fer: sin las líneas que separaban los bloques de Servicios */
+body[data-page=servicios] .feature{border-top:0}
