@@ -2,7 +2,7 @@
 @media(min-width:901px){body{zoom:1.15}h1,h2{zoom:.87}}
 
 .topline{font-size:14px;padding:10px 0}
-.topline .call{display:inline-flex;align-items:center;gap:8px;margin-left:10px;padding:7px 16px;border-radius:999px;background:var(--gold);color:#fff;font-weight:800;letter-spacing:.02em}
+.topline .call{display:inline-flex;align-items:center;gap:8px;margin-left:10px;padding:7px 16px;border-radius:999px;background:var(--gold);color:#0b2535;font-weight:800;letter-spacing:.02em}
 .topline .call:hover{background:#fff;color:var(--navy);text-decoration:none}
 .topline .call svg{width:15px;height:15px;flex:none}
 
@@ -123,3 +123,12 @@ body[data-page=servicios] .page-hero{background:linear-gradient(90deg,#f8f7f2 38
 @media(max-width:900px){body[data-page=servicios] .page-hero{background:linear-gradient(rgba(248,247,242,.88),rgba(248,247,242,.88)),url(img/trabajos/t06.jpg) center/cover;padding-left:22px;padding-right:22px}}
 /* Reunión con Fer: sin las líneas que separaban los bloques de Servicios */
 body[data-page=servicios] .feature{border-top:0}
+
+/* Revisión de usabilidad (2-8) */
+/* 5: textos pequeños con contraste de al menos 4,5:1 y 12 px como mínimo */
+.eyebrow{color:#436a73}
+.card small,.project small,.photo-caption,.reference .record-number,.reference .record-location,.contact-phones span{font-size:12px;color:#4f6f78}
+.form-note,.form-note a{color:#4f6f78}
+.process b{color:#8f7148}
+/* 3: en móvil, al desplazarse a un campo, la barra fija de abajo no lo tapa */
+@media(max-width:720px){html{scroll-padding-bottom:90px}}
