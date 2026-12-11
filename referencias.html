@@ -594,7 +594,7 @@ p{color:var(--muted)}
       <button type="button" class="filter" aria-pressed="false" data-filter="community">Business &amp; public</button>
       <button type="button" class="filter" aria-pressed="false" data-filter="unspecified">Type not stated</button>
     </div>
-    <div class="directory-summary"><p id="ref-count" aria-live="polite"><strong>194</strong> references shown</p><button type="button" id="ref-reset" class="reset-button">Clear filters</button></div>
+    <div class="directory-summary"><p id="ref-count" aria-live="polite"><strong>194</strong> references shown</p><button type="button" id="ref-reset" class="reset-button" hidden>Clear filters</button></div>
   </div>
   <div class="reference-grid" id="reference-grid">
   <article id="ref-001" class="reference" data-city="Burlingame" data-category="interior" data-search="burlingame 632 trenton way, burlingame interior painting; hallway, living room, kitchen, bedroom#1 and #2. interior interior">
@@ -2186,8 +2186,12 @@ p{color:var(--muted)}
       item.hidden=!hit;
       if(hit)matches++;
     }
-    count.innerHTML='<strong>'+matches+'</strong> '+(matches===1?'reference':'references')+' shown';
+    // Guía 11.3 y 15.4: el recuento dice qué filtros están activos, y "Clear filters" solo aparece cuando hay algo que limpiar (sin resultados, queda solo "Show all references").
+    const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const active=[type!=='all'&&buttons.find(b=>b.dataset.filter===type).textContent.trim(),place!=='all'&&city.options[city.selectedIndex].text,search.value.trim()&&'“'+esc(search.value.trim())+'”'].filter(Boolean);
+    count.innerHTML='<strong>'+matches+'</strong> '+(matches===1?'reference':'references')+' shown'+(active.length?' · '+active.join(' · '):'');
     empty.hidden=matches!==0;
+    document.getElementById('ref-reset').hidden=!active.length||matches===0;
   }
   function resetFilters(){
     search.value='';

@@ -132,3 +132,7 @@ body[data-page=servicios] .feature{border-top:0}
 .process b{color:#8f7148}
 /* 3: en móvil, al desplazarse a un campo, la barra fija de abajo no lo tapa */
 @media(max-width:720px){html{scroll-padding-bottom:90px}}
+
+/* Guía de usabilidad (secciones 10-15) */
+/* 11.12: en pantallas de 320 px (o texto ampliado) el correo largo de Contacto se parte y no saca la página de la pantalla */
+.contact-phones a{overflow-wrap:anywhere}
